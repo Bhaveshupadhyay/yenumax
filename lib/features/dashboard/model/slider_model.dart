@@ -16,7 +16,7 @@ class SliderModel {
       type: json['type'],
       id: json['id'],
       title: json['title'],
-      posterImage: json['poster_image'],
+      posterImage: json['backdrop_image'],
     );
   }
 
@@ -25,7 +25,7 @@ class SliderModel {
       'type': type,
       'id': id,
       'title': title,
-      'poster_image': posterImage,
+      'backdrop_image': posterImage,
     };
   }
 }

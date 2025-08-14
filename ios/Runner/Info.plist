@@ -48,19 +48,19 @@
 		<key>UIStatusBarHidden</key>
 		<false/>
 		<key>FlutterDeepLinkingEnabled</key>
-        <false/>
-        <key>CFBundleURLTypes</key>
-        <array>
-        	<dict>
-        		<key>CFBundleTypeRole</key>
-        		<string>Editor</string>
-        		<key>CFBundleURLName</key>
-        		<string>com.app.yenumax</string>
-        		 <key>CFBundleURLSchemes</key>
-        		<array>
-        			<string>yenumax</string> </array>
-        	</dict>
-        </array>
-
+		<false/>
+		<key>CFBundleURLTypes</key>
+		<array>
+			<dict>
+				<key>CFBundleTypeRole</key>
+				<string>Editor</string>
+				<key>CFBundleURLName</key>
+				<string>com.app.yenumax</string>
+				<key>CFBundleURLSchemes</key>
+				<array>
+					<string>yenumax</string>
+				</array>
+			</dict>
+		</array>
 	</dict>
 </plist>

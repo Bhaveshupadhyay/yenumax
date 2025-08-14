@@ -1,2 +1,2 @@
-const baseApiUrl='https://api.yenumax.com';
-const baseImageUrl='https://yenumax.com/api/uploads';
+const baseApiUrl='https://api.iyenetwork.com';
+const baseImageUrl='https://iyenetwork.com/api/uploads';

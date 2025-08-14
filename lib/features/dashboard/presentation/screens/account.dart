@@ -42,7 +42,7 @@ class Account extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: 20.w),
                 child: Row(
                   children: [
-                    Expanded(child: Image.asset('assets/images/app_logo.png',height: 80.w,)),
+                    Expanded(child: Image.asset('assets/images/app_logo.jpeg',height: 80.w,)),
                     Spacer(),
                     InkWell(
                       onTap: ()=> Navigator.push(context,
