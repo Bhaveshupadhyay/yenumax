@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:shawn/features/quality_player/src/potrait_video.dart';
+import 'package:iye_network/features/quality_player/src/potrait_video.dart';
 import 'package:video_player/video_player.dart';
 
 

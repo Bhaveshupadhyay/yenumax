@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:shawn/core/common/state/data_state.dart';
-import 'package:shawn/core/common/widgets/common_app_bar.dart';
-import 'package:shawn/core/common/widgets/common_divider.dart';
-import 'package:shawn/core/service/token_api.dart';
-import 'package:shawn/core/theme/app_color.dart';
-import 'package:shawn/features/dashboard/model/app_details_model.dart';
-import 'package:shawn/features/dashboard/presentation/cubit/app_details_cubit.dart';
-import 'package:shawn/features/dashboard/presentation/widgets/logout_bottom_sheet.dart';
-import 'package:shawn/features/subscription/presentation/cubit/subscription_cubit.dart';
-import 'package:shawn/features/subscription/presentation/screens/subscription_page.dart';
-import 'package:shawn/main.dart';
+import 'package:iye_network/core/common/state/data_state.dart';
+import 'package:iye_network/core/common/widgets/common_app_bar.dart';
+import 'package:iye_network/core/common/widgets/common_divider.dart';
+import 'package:iye_network/core/service/token_api.dart';
+import 'package:iye_network/core/theme/app_color.dart';
+import 'package:iye_network/features/dashboard/model/app_details_model.dart';
+import 'package:iye_network/features/dashboard/presentation/cubit/app_details_cubit.dart';
+import 'package:iye_network/features/dashboard/presentation/widgets/logout_bottom_sheet.dart';
+import 'package:iye_network/features/subscription/presentation/cubit/subscription_cubit.dart';
+import 'package:iye_network/features/subscription/presentation/screens/subscription_page.dart';
+import 'package:iye_network/main.dart';
 
 class HelpSupport extends StatelessWidget {
   const HelpSupport({super.key});

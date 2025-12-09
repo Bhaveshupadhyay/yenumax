@@ -1,4 +1,4 @@
-import 'package:shawn/features/quality_player/cubit/player_cubit.dart';
+import 'package:iye_network/features/quality_player/cubit/player_cubit.dart';
 import 'package:video_player/video_player.dart';
 
 abstract class PlayerState{}

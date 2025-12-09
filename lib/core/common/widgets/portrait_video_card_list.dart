@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:shawn/core/constant/content_type.dart';
-import 'package:shawn/core/theme/app_color.dart';
-import 'package:shawn/features/dashboard/model/content_model.dart';
-import 'package:shawn/features/dashboard/model/home_contents_model.dart';
+import 'package:iye_network/core/constant/content_type.dart';
+import 'package:iye_network/core/theme/app_color.dart';
+import 'package:iye_network/features/dashboard/model/content_model.dart';
+import 'package:iye_network/features/dashboard/model/home_contents_model.dart';
 
 import '../../../features/about_content/presentation/screens/about_content.dart';
 import 'portrait_video_card.dart';

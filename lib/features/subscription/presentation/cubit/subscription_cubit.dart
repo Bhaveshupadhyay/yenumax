@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:shawn/core/service/network_api.dart';
-import 'package:shawn/features/subscription/model/subscription_model.dart';
+import 'package:iye_network/core/service/network_api.dart';
+import 'package:iye_network/features/subscription/model/subscription_model.dart';
 
 class SubscriptionCubit extends Cubit<SubscriptionState>{
 

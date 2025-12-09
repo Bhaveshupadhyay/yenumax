@@ -1,6 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:shawn/core/common/state/data_state.dart';
-import 'package:shawn/features/dashboard/model/search_model.dart';
+import 'package:iye_network/core/common/state/data_state.dart';
+import 'package:iye_network/features/dashboard/model/search_model.dart';
 
 import '../../../../core/service/failure.dart';
 import '../../../../core/service/network_api.dart';

@@ -2,9 +2,9 @@ import 'package:cached_network_image/cached_network_image.dart';
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:shawn/core/constant/links.dart';
-import 'package:shawn/features/about_content/presentation/screens/about_content.dart';
-import 'package:shawn/features/dashboard/model/slider_model.dart';
+import 'package:iye_network/core/constant/links.dart';
+import 'package:iye_network/features/about_content/presentation/screens/about_content.dart';
+import 'package:iye_network/features/dashboard/model/slider_model.dart';
 
 import '../../../../core/common/widgets/shimmer_loader.dart';
 import '../../../../core/theme/app_color.dart';

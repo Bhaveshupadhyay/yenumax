@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
-import 'package:shawn/core/theme/app_color.dart';
+import 'package:iye_network/core/theme/app_color.dart';
 
 void showLogoutBottomSheet({required BuildContext context, required VoidCallback onLogout, required ThemeData theme}) {
 

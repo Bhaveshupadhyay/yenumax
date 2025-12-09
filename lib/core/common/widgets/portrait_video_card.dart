@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:shawn/core/constant/links.dart';
+import 'package:iye_network/core/constant/links.dart';
 
 class PortraitVideoCard extends StatelessWidget {
   final String posterImg;

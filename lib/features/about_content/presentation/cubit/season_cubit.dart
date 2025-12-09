@@ -1,7 +1,7 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:shawn/core/common/state/data_state.dart';
-import 'package:shawn/core/service/failure.dart';
-import 'package:shawn/core/service/network_api.dart';
+import 'package:iye_network/core/common/state/data_state.dart';
+import 'package:iye_network/core/service/failure.dart';
+import 'package:iye_network/core/service/network_api.dart';
 
 class SeasonCubit extends Cubit<SeasonState>{
 

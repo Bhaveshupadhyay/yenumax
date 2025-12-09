@@ -1,8 +1,8 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:shawn/core/service/failure.dart';
-import 'package:shawn/core/service/network_api.dart';
-import 'package:shawn/core/utils/device_details.dart';
-import 'package:shawn/features/profile/model/connected_device_model.dart';
+import 'package:iye_network/core/service/failure.dart';
+import 'package:iye_network/core/service/network_api.dart';
+import 'package:iye_network/core/utils/device_details.dart';
+import 'package:iye_network/features/profile/model/connected_device_model.dart';
 
 class DeviceCubit extends Cubit<ConnectedDeviceState>{
 

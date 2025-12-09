@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:shawn/core/theme/app_color.dart';
+import 'package:iye_network/core/theme/app_color.dart';
 
 class AppTheme{
 

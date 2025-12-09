@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:shawn/core/common/widgets/loader.dart';
-import 'package:shawn/core/constant/login_device_reason_code.dart';
-import 'package:shawn/core/theme/app_color.dart';
-import 'package:shawn/core/utils/custom_snackbar.dart';
-import 'package:shawn/features/profile/presentation/cubits/device_cubit.dart';
-import 'package:shawn/features/profile/presentation/screens/edit_profile_device.dart';
-import 'package:shawn/features/profile/presentation/widgets/profile_avatar.dart';
+import 'package:iye_network/core/common/widgets/loader.dart';
+import 'package:iye_network/core/constant/login_device_reason_code.dart';
+import 'package:iye_network/core/theme/app_color.dart';
+import 'package:iye_network/core/utils/custom_snackbar.dart';
+import 'package:iye_network/features/profile/presentation/cubits/device_cubit.dart';
+import 'package:iye_network/features/profile/presentation/screens/edit_profile_device.dart';
+import 'package:iye_network/features/profile/presentation/widgets/profile_avatar.dart';
 
 import '../../../../main.dart';
 

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:shawn/core/common/widgets/shimmer_loader.dart';
+import 'package:iye_network/core/common/widgets/shimmer_loader.dart';
 
 import '../../../../core/theme/app_color.dart';
 

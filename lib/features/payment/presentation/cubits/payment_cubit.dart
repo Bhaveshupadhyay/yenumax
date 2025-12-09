@@ -1,4 +1,4 @@
-import 'package:shawn/core/utils/device_details.dart';
+import 'package:iye_network/core/utils/device_details.dart';
 import 'package:socket_io_client/socket_io_client.dart' as IO;
 import 'package:flutter_bloc/flutter_bloc.dart';
 

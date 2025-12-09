@@ -1,4 +1,4 @@
-import 'package:shawn/features/video_play/model/video_quality_model.dart';
+import 'package:iye_network/features/video_play/model/video_quality_model.dart';
 
 class VideoModel {
   final bool isCustomerExist;

@@ -2,33 +2,33 @@ import 'dart:convert';
 
 import 'package:dio/dio.dart';
 import 'package:fpdart/fpdart.dart';
-import 'package:shawn/core/common/model/continue_watching_model.dart';
-import 'package:shawn/core/common/model/similar_content_model.dart';
-import 'package:shawn/core/common/model/watchlist_model.dart';
-import 'package:shawn/core/service/server_exception.dart';
-import 'package:shawn/core/service/token_api.dart';
-import 'package:shawn/core/utils/device_details.dart';
-import 'package:shawn/features/about_content/model/episode_model.dart';
-import 'package:shawn/features/auth/models/auth_model.dart';
-import 'package:shawn/features/dashboard/model/content_model.dart';
-import 'package:shawn/features/dashboard/model/content_type_model.dart';
-import 'package:shawn/features/dashboard/model/home_contents_model.dart';
-import 'package:shawn/features/dashboard/model/search_model.dart';
-import 'package:shawn/features/dashboard/model/slider_model.dart';
-import 'package:shawn/features/payment/model/payment_model.dart';
-import 'package:shawn/features/profile/model/connected_device_model.dart';
-import 'package:shawn/features/profile/model/removed_device_model.dart';
-import 'package:shawn/features/subscription/model/subscription_model.dart';
-import 'package:shawn/features/video_play/model/video_model.dart';
-import 'package:shawn/features/video_play/model/video_quality_model.dart';
+import 'package:iye_network/core/common/model/continue_watching_model.dart';
+import 'package:iye_network/core/common/model/similar_content_model.dart';
+import 'package:iye_network/core/common/model/watchlist_model.dart';
+import 'package:iye_network/core/service/server_exception.dart';
+import 'package:iye_network/core/service/token_api.dart';
+import 'package:iye_network/core/utils/device_details.dart';
+import 'package:iye_network/features/about_content/model/episode_model.dart';
+import 'package:iye_network/features/auth/models/auth_model.dart';
+import 'package:iye_network/features/dashboard/model/content_model.dart';
+import 'package:iye_network/features/dashboard/model/content_type_model.dart';
+import 'package:iye_network/features/dashboard/model/home_contents_model.dart';
+import 'package:iye_network/features/dashboard/model/search_model.dart';
+import 'package:iye_network/features/dashboard/model/slider_model.dart';
+import 'package:iye_network/features/payment/model/payment_model.dart';
+import 'package:iye_network/features/profile/model/connected_device_model.dart';
+import 'package:iye_network/features/profile/model/removed_device_model.dart';
+import 'package:iye_network/features/subscription/model/subscription_model.dart';
+import 'package:iye_network/features/video_play/model/video_model.dart';
+import 'package:iye_network/features/video_play/model/video_quality_model.dart';
 
 import '../constant/links.dart';
 
 abstract class Api{
   Future<Either<ServerException,AuthModel>> login({required String email, required String password,
-    required String country, required String deviceId, required String deviceName});
+    required String deviceId, required String deviceName});
   Future<Either<ServerException,AuthModel>> signUp({required String email, required String password,
-    required String confirmPassword, required String country, required String deviceId, required String deviceName});
+    required String confirmPassword, required String deviceId, required String deviceName});
 
   Future<Either<ServerException,List<ContentTypeModel>>> loadDataByContentType({required int contentId, required int pageItems,
     required int pageNumber});
@@ -56,6 +56,7 @@ abstract class Api{
   Future<Either<ServerException,bool>> addToWatchList({required int contentId, required int contentType});
   Future<Either<ServerException,List<WatchlistModel>>> getWatchlist();
   Future<Either<ServerException,List<ContinueWatchingModel>>> getContinueWatching();
+  Future<Either<ServerException,bool>> updateContinueWatching({required int contentId, required int contentType, required int timing});
   Future<Either<ServerException,VideoModel>> getVideo({required int contentId,required int contentType,});
 
 
@@ -72,13 +73,12 @@ class DioApi implements Api{
 
   @override
   Future<Either<ServerException,AuthModel>> login({required String email, required String password,
-    required String country, required String deviceId, required String deviceName}) async {
+    required String deviceId, required String deviceName}) async {
 
     try{
       final data = jsonEncode({
         "email": email,
         "password": password,
-        "country": country,
         "device_id": deviceId,
         "device_name": deviceName
       });
@@ -103,13 +103,12 @@ class DioApi implements Api{
 
   @override
   Future<Either<ServerException, AuthModel>> signUp({required String email, required String password,
-    required String confirmPassword, required String country, required String deviceId, required String deviceName}) async {
+    required String confirmPassword, required String deviceId, required String deviceName}) async {
     try{
       final data = jsonEncode({
         "email": email,
         "password": password,
         "cpassword": confirmPassword,
-        "country": country,
         "device_id": deviceId,
         "device_name": deviceName
       });
@@ -139,7 +138,6 @@ class DioApi implements Api{
 
     if(setHeaders){
       final refreshToken= await TokenApi().getRefreshToken();
-      print(refreshToken);
       headers = {
         'Authorization': 'Bearer $refreshToken'
       };
@@ -153,8 +151,7 @@ class DioApi implements Api{
             headers: headers,
           )
       );
-      if(res.statusCode == 200){
-        print('$pathUrl $res');
+      if(res.statusCode != null && res.statusCode! >= 200 && res.statusCode! < 300){
         return res;
       }
       else{
@@ -210,8 +207,9 @@ class DioApi implements Api{
           setHeaders: false
       );
       if(res.data['isSuccess']){
-        final data= res.data['data'] as List<int>;
-        return right(data);
+        final data= res.data['data'] as List;
+        final contentTypes = data.map((e) => e as int).toList();
+        return right(contentTypes);
       }
       return left(ServerException(msg: 'Failed to load data'));
     }
@@ -397,7 +395,6 @@ class DioApi implements Api{
       return left(ServerException(msg: 'Failed to load data'));
     }
     on ServerException catch(e){
-      print(e.msg);
       return left(e);
     }
   }
@@ -484,7 +481,7 @@ class DioApi implements Api{
         "device_id": myDeviceId,
         "content_id": contentId,
         "content_type": contentType,
-        "video_type": 2, // the video_type:2 here is video
+        // "video_type": 2, // the video_type:2 here is video
       });
 
       final res= await hitApi(pathUrl: '/api/v1/users/bookmark',
@@ -533,6 +530,29 @@ class DioApi implements Api{
 
       final data= res.data['data'] as List;
       return right(data.map((e)=>ContinueWatchingModel.fromJson(e)).toList());
+    }
+    on ServerException catch(e){
+      return left(e);
+    }
+  }
+
+  @override
+  Future<Either<ServerException, bool>> updateContinueWatching({required int contentId, required int contentType, required int timing}) async {
+    final myDeviceId= await DeviceDetails.getDeviceId();
+    try{
+      final data = jsonEncode({
+        "device_id": myDeviceId,
+        "content_id": contentId,
+        "content_type": contentType,
+        "timing": timing
+      });
+
+      final res= await hitApi(pathUrl: '/api/v1/users/continue-watching',
+          setHeaders: true,
+          method: 'PUT',
+          data: data
+      );
+      return right(res.data['isSuccess'] ?? false);
     }
     on ServerException catch(e){
       return left(e);

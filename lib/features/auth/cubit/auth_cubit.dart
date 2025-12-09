@@ -1,9 +1,9 @@
 import 'package:email_validator/email_validator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:shawn/core/service/network_api.dart';
-import 'package:shawn/core/utils/device_details.dart';
-import 'package:shawn/features/auth/models/auth_model.dart';
+import 'package:iye_network/core/service/network_api.dart';
+import 'package:iye_network/core/utils/device_details.dart';
+import 'package:iye_network/features/auth/models/auth_model.dart';
 
 class AuthCubit extends Cubit<AuthState>{
   final Api _api;
@@ -23,7 +23,7 @@ class AuthCubit extends Cubit<AuthState>{
     final deviceName= await DeviceDetails.getDeviceName()??'N/A';
 
     final res= await _api.login(email: email, password: password,
-        country: _getCountryCode(), deviceId: deviceId, deviceName: deviceName);
+        deviceId: deviceId, deviceName: deviceName);
     res.fold(
             (failure){
               emit(AuthFailed(failure.response?['message']??failure.msg??'An error occurred'));
@@ -50,7 +50,7 @@ class AuthCubit extends Cubit<AuthState>{
     final deviceName= await DeviceDetails.getDeviceName()??'N/A';
 
     final res= await _api.signUp(email: email, password: password, confirmPassword: password,
-        country: _getCountryCode(), deviceId: deviceId, deviceName: deviceName);
+        deviceId: deviceId, deviceName: deviceName);
     if(isClosed) return;
     res.fold(
             (failure){
@@ -119,9 +119,6 @@ class AuthCubit extends Cubit<AuthState>{
     }
     return '';
   }
-
-  String _getCountryCode()=>
-      WidgetsBinding.instance.platformDispatcher.locale.countryCode??'N/A';
 }
 
 abstract class AuthState{}

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
-import 'package:shawn/features/subscription/model/subscription_model.dart';
+import 'package:iye_network/features/subscription/model/subscription_model.dart';
 
 class SubscriptionPage extends StatelessWidget {
   final SubscriptionModel subscription;

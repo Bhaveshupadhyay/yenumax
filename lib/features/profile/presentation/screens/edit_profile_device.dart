@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:shawn/core/common/widgets/common_textfield.dart';
-import 'package:shawn/core/utils/custom_snackbar.dart';
-import 'package:shawn/features/profile/presentation/cubits/device_cubit.dart';
-import 'package:shawn/features/profile/presentation/widgets/profile_avatar.dart';
+import 'package:iye_network/core/common/widgets/common_textfield.dart';
+import 'package:iye_network/core/utils/custom_snackbar.dart';
+import 'package:iye_network/features/profile/presentation/cubits/device_cubit.dart';
+import 'package:iye_network/features/profile/presentation/widgets/profile_avatar.dart';
 
 import '../../../../core/common/widgets/loader.dart';
 import '../../../../core/theme/app_color.dart';

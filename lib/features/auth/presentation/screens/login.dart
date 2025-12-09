@@ -1,7 +1,7 @@
-import 'package:shawn/core/common/widgets/common_textfield.dart';
-import 'package:shawn/core/constant/login_device_reason_code.dart';
-import 'package:shawn/core/service/network_api.dart';
-import 'package:shawn/features/auth/presentation/screens/register.dart';
+import 'package:iye_network/core/common/widgets/common_textfield.dart';
+import 'package:iye_network/core/constant/login_device_reason_code.dart';
+import 'package:iye_network/core/service/network_api.dart';
+import 'package:iye_network/features/auth/presentation/screens/register.dart';
 
 import '../../../../core/constant/image_constant.dart';
 import '../../../../core/utils/custom_snackbar.dart';

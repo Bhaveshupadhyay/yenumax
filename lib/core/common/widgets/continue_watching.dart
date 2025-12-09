@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:shawn/core/common/model/continue_watching_model.dart';
-import 'package:shawn/core/constant/links.dart';
-import 'package:shawn/features/about_content/presentation/screens/about_content.dart';
+import 'package:iye_network/core/common/model/continue_watching_model.dart';
+import 'package:iye_network/core/constant/links.dart';
+import 'package:iye_network/features/about_content/presentation/screens/about_content.dart';
 
 import '../../theme/app_color.dart';
 

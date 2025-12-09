@@ -1,5 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:shawn/core/common/model/watchlist_model.dart';
+import 'package:iye_network/core/common/model/watchlist_model.dart';
 
 import '../../service/failure.dart';
 import '../../service/network_api.dart';

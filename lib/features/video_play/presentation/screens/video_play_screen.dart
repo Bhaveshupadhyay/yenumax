@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import 'package:shawn/core/common/state/data_state.dart';
-import 'package:shawn/core/common/widgets/loader.dart';
-import 'package:shawn/features/video_play/model/video_quality_model.dart';
-import 'package:shawn/features/video_play/presentation/cubits/video_link_cubit.dart';
+import 'package:iye_network/core/common/state/data_state.dart';
+import 'package:iye_network/core/common/widgets/loader.dart';
+import 'package:iye_network/features/video_play/model/video_quality_model.dart';
+import 'package:iye_network/features/video_play/presentation/cubits/video_link_cubit.dart';
 
 import '../../../quality_player/cubit/player_cubit.dart';
 import '../../../quality_player/src/quality_player.dart';

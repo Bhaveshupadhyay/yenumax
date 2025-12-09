@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:shawn/features/payment/presentation/screens/payment_screen.dart';
-import 'package:shawn/features/profile/presentation/screens/profile_devices.dart';
+import 'package:iye_network/features/payment/presentation/screens/payment_screen.dart';
+import 'package:iye_network/features/profile/presentation/screens/profile_devices.dart';
 
 import '../../main.dart';
 

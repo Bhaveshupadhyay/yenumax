@@ -1,8 +1,8 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:shawn/core/common/widgets/shimmer_loader.dart';
-import 'package:shawn/core/constant/links.dart';
+import 'package:iye_network/core/common/widgets/shimmer_loader.dart';
+import 'package:iye_network/core/constant/links.dart';
 
 import '../../../utils/convert_utils.dart';
 

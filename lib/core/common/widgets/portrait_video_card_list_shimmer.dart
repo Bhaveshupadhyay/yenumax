@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:shawn/core/common/widgets/shimmer_loader.dart';
+import 'package:iye_network/core/common/widgets/shimmer_loader.dart';
 
 class PortraitVideoCardListShimmer extends StatelessWidget {
   const PortraitVideoCardListShimmer({super.key});
