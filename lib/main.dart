@@ -52,7 +52,7 @@ class MyApp extends StatelessWidget {
         BlocProvider(create: (BuildContext context)=>VideoLinkCubit())
       ],
       child: MaterialApp(
-        title: 'Yenumax',
+        title: 'iyenetwork',
         theme: AppTheme.dark(),
         home:  const MyHomePage(),
       ),

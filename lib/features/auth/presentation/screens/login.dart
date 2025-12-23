@@ -83,13 +83,13 @@ class _LoginState extends State<Login> {
                     },
                   ),
 
-                  SizedBox(height: 20.h,),
-                  Text('Forgot your password?',
-                    style: textTheme.bodySmall?.copyWith(
-                        fontSize: 14.sp,
-                        decoration: TextDecoration.underline
-                    ),),
-                  SizedBox(height: 50.h,),
+                  // SizedBox(height: 20.h,),
+                  // Text('Forgot your password?',
+                  //   style: textTheme.bodySmall?.copyWith(
+                  //       fontSize: 14.sp,
+                  //       decoration: TextDecoration.underline
+                  //   ),),
+                  // SizedBox(height: 50.h,),
                 ],
               ),
             ),

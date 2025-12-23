@@ -13,6 +13,10 @@ import 'package:iye_network/features/payment/presentation/cubits/payment_link_cu
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/utils/custom_snackbar.dart';
+import '../../../../core/service/token_api.dart';
+import '../../../../main.dart';
+import '../../../dashboard/presentation/widgets/logout_bottom_sheet.dart';
+import '../../../dashboard/presentation/screens/home.dart';
 import '../../../subscription/presentation/cubit/subscription_cubit.dart';
 
 class PaymentScreen extends StatelessWidget {
@@ -50,9 +54,25 @@ class PaymentScreen extends StatelessWidget {
                           style: theme.textTheme.bodySmall,
                         ),
                         SizedBox(width: 20.w),
-                        Text(
-                          'SIGN OUT',
-                          style: theme.textTheme.bodySmall,
+                        GestureDetector(
+                          onTap: () {
+                            showLogoutBottomSheet(
+                              context: context,
+                              onLogout: () async {
+                                await TokenApi().deleteCookie();
+                                Navigator.pushAndRemoveUntil(
+                                  context,
+                                  MaterialPageRoute(builder: (builder) => const MyHomePage()),
+                                  (Route<dynamic> route) => false
+                                );
+                              },
+                              theme: theme
+                            );
+                          },
+                          child: Text(
+                            'SIGN OUT',
+                            style: theme.textTheme.bodySmall,
+                          ),
                         ),
                       ],
                     ),

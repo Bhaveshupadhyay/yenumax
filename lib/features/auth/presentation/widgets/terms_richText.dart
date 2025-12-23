@@ -28,7 +28,7 @@ class TermsRichText extends StatelessWidget {
                     ),
                     recognizer: TapGestureRecognizer()
                       ..onTap= (){
-                        Navigator.push(context, MaterialPageRoute(builder: (builder)=>const ShowWebView(link: 'https://glowbal.co.uk/terms.html')));
+                        Navigator.push(context, MaterialPageRoute(builder: (builder)=>const ShowWebView(link: 'https://iyenetwork.com/terms')));
                       }
                 ),
                 TextSpan(
@@ -43,25 +43,25 @@ class TermsRichText extends StatelessWidget {
                     ),
                     recognizer: TapGestureRecognizer()
                       ..onTap= (){
-                        Navigator.push(context, MaterialPageRoute(builder: (builder)=>const ShowWebView(link: 'https://glowbal.co.uk/privacy.html')));
+                        Navigator.push(context, MaterialPageRoute(builder: (builder)=>const ShowWebView(link: 'https://iyenetwork.com/privacy')));
                       }
                 ),
 
-                TextSpan(
-                  text: ' and accept the',
-                  style: Theme.of(context).textTheme.bodySmall,
-                ),
-                TextSpan(
-                    text: ' End User License Agreement (EULA)'.toUpperCase(),
-                    style: Theme.of(context).textTheme.bodySmall?.
-                    copyWith(
-                        color: Colors.blue
-                    ),
-                    recognizer: TapGestureRecognizer()
-                      ..onTap= (){
-                        Navigator.push(context, MaterialPageRoute(builder: (builder)=>const ShowWebView(link: 'https://www.glowbal.co.uk/eula.html')));
-                      }
-                ),
+                // TextSpan(
+                //   text: ' and accept the',
+                //   style: Theme.of(context).textTheme.bodySmall,
+                // ),
+                // TextSpan(
+                //     text: ' End User License Agreement (EULA)'.toUpperCase(),
+                //     style: Theme.of(context).textTheme.bodySmall?.
+                //     copyWith(
+                //         color: Colors.blue
+                //     ),
+                //     recognizer: TapGestureRecognizer()
+                //       ..onTap= (){
+                //         Navigator.push(context, MaterialPageRoute(builder: (builder)=>const ShowWebView(link: 'https://www.glowbal.co.uk/eula.html')));
+                //       }
+                // ),
               ]
           ),
         );

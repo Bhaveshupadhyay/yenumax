@@ -27,6 +27,7 @@ import 'package:iye_network/features/auth/presentation/screens/login.dart';
 import 'package:iye_network/features/dashboard/model/content_model.dart';
 import 'package:iye_network/features/video_play/presentation/screens/video_play_screen.dart';
 import 'package:shimmer/shimmer.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../../core/service/token_api.dart';
 import '../../../../core/theme/app_color.dart';
@@ -229,7 +230,13 @@ class _AboutContentState extends State<AboutContent> {
                                               VideoPlayScreen(contentId: widget.contentId, contentType: widget.contentType,isTrailer: true,)));
                                         },
                                       ),
-                                      AboutVideoIcons(iconData: Icons.share, iconName: 'Share'),
+                                      AboutVideoIcons(
+                                        iconData: Icons.share,
+                                        iconName: 'Share',
+                                        onTap: () {
+                                          _shareOnTwitter(context);
+                                        },
+                                      ),
                                     ],
                                   ),
                                 ),
@@ -461,6 +468,29 @@ class _AboutContentState extends State<AboutContent> {
           ),
         ),
     );
+  }
+
+  Future<void> _shareOnTwitter(BuildContext context) async {
+    final shareUrl = 'https://iyenetwork.com/content/${widget.contentId}';
+    final twitterUrl = Uri.parse('https://twitter.com/intent/tweet?url=$shareUrl');
+
+    try {
+      if (await canLaunchUrl(twitterUrl)) {
+        await launchUrl(twitterUrl, mode: LaunchMode.externalApplication);
+      } else {
+        CustomSnackBar.show(
+          context: context,
+          message: 'Could not open Twitter',
+          color: Colors.red
+        );
+      }
+    } catch (e) {
+      CustomSnackBar.show(
+        context: context,
+        message: 'Could not open Twitter',
+        color: Colors.red
+      );
+    }
   }
 
   void _onScroll() {

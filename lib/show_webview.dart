@@ -12,12 +12,23 @@ class ShowWebView extends StatefulWidget {
 }
 
 class _ShowWebViewState extends State<ShowWebView> {
-  WebViewController webViewController= WebViewController();
-  
+  late WebViewController webViewController;
+
   @override
   void initState() {
-    webViewController.loadRequest(Uri.parse(widget.link));
     super.initState();
+    webViewController = WebViewController()
+      ..setJavaScriptMode(JavaScriptMode.unrestricted)
+      ..setNavigationDelegate(
+        NavigationDelegate(
+          onPageStarted: (String url) {},
+          onPageFinished: (String url) {},
+          onWebResourceError: (WebResourceError error) {
+            debugPrint('WebView error: ${error.description}');
+          },
+        ),
+      )
+      ..loadRequest(Uri.parse(widget.link));
   }
   @override
   Widget build(BuildContext context) {
